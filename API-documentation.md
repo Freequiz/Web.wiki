@@ -105,8 +105,8 @@ This endpoint can be used to invalidate other sessions than the current one. Tho
 - Authentication: required
 - Content: No content
 - Response:
-  - 200: Session successfuly invalidated
-  - 404: Session does not exist anymore or does not belong to that user
+    - 200: Session successfuly invalidated
+    - 404: Session does not exist anymore or does not belong to that user
 
 200: Session successfuly invalidated
 ```json
