@@ -1,34 +1,27 @@
-# API documentation
+# Index
 
-## Index
+- The base path for all API requests is [https://www.freequiz.ch/api/](https://www.freequiz.ch/api/)
+- Content-Type is `application/json` unless specified otherwise
 
-### Base path
-
-The base path for all API requests is [https://www.freequiz.ch/api/](https://www.freequiz.ch/api/)
-
-### Content type
-
-Content-Type is `application/json` unless specified otherwise
-
-## Authentication
+# Authentication
 
 Work in progress
 
-## General errors
+# General errors
 
 Work in progress
 
-## Bug reports
+# Bug reports
 
 Work in progress
 
-## Languages
+# Languages
 
 Work in progress
 
-## Users
+# Users
 
-### Data
+## Data
 
 [https://www.freequiz.ch/api/user/data](https://www.freequiz.ch/api/user/data)
 
@@ -78,7 +71,7 @@ Work in progress
 }
 ```
 
-### Logout
+## Logout
 
 [https://www.freequiz.ch/api/user/logout](https://www.freequiz.ch/api/user/logout)
 
@@ -95,7 +88,7 @@ This request invalidated the current session and even if the access token is sti
 }
 ```
 
-### Destroy session
+## Destroy session
 
 [https://www.freequiz.ch/api/user/destroy_session/:session_id](https://www.freequiz.ch/api/user/destroy_session/:session_id)
 
@@ -125,6 +118,6 @@ This endpoint can be used to invalidate other sessions than the current one. Tho
 }
 ```
 
-## Quizzes
+# Quizzes
 
 Work in progress
