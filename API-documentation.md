@@ -99,7 +99,7 @@ This request invalidated the current session and even if the access token is sti
 
 [https://www.freequiz.ch/api/user/destroy_session/:session_id](https://www.freequiz.ch/api/user/destroy_session/:session_id)
 
-This endpoint can be used to invalidate other sessions than the current one. Though the current one can also be invalidated using this endpoint. All required information to invalidate a session is the `session_id` which is obtained through the [user data](https://github.com/Freequiz/Web/wiki/API_documentation#data) endpoint
+This endpoint can be used to invalidate other sessions than the current one. Though the current one can also be invalidated using this endpoint. All required information to invalidate a session is the `session_id` which is obtained through the [user data](https://github.com/Freequiz/Web/wiki/API-documentation#data) endpoint
 
 - Request method: DELETE
 - Authentication: required
