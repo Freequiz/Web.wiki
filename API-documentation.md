@@ -13,7 +13,55 @@ Work in progress
 
 # Bug reports
 
-Work in progress
+[https://www.freequiz.ch/api/bug/create](https://www.freequiz.ch/api/bug/create)
+
+- Request method: PUT
+- Content: Required
+- Authentication: Required
+- Email confirmation: Required
+
+Content:
+```json
+{
+    "bug_report": {
+        "title": "title",
+        "body": "body",
+        "url": "url",
+        "platform": "platform",
+        "user_agent": "user_agent"
+    }
+}
+```
+Response: 201
+```json
+{
+    "success": true,
+    "message": "Bug report created"
+}
+```
+Errors:\
+**User not verified (user.notverified)**: Code 401, User has not yet confirmed their Email address
+```json
+{
+    "success": false,
+    "token": "user.notverified",
+    "message": "Could report because user has no confirmed email address"
+}
+```
+**Invalid fields (record.invalid)**: Code 422, "Could not create bug report", title or body are either to short or missing
+```json
+{
+    "success": false,
+    "token": "record.invalid",
+    "errors": {
+        "title": [{
+            "error": "too_short",
+            "count": 3
+        }]
+    },
+    "message": "Could not create bug report"
+}
+```
 
 # Languages
 
@@ -26,7 +74,7 @@ Work in progress
 [https://www.freequiz.ch/api/user/data](https://www.freequiz.ch/api/user/data)
 
 - Request method: GET
-- Authentication: required
+- Authentication: Required
 - Content: No content
 - Reponse: 200
 ```json
@@ -78,7 +126,7 @@ Work in progress
 This request invalidated the current session and even if the access token is still known it cannot be used to authenticate anymore.
 
 - Request method: DELETE
-- Authentication: required
+- Authentication: Required
 - Content: No content
 - Response: 200
 ```json
@@ -95,7 +143,7 @@ This request invalidated the current session and even if the access token is sti
 This endpoint can be used to invalidate other sessions than the current one. Though the current one can also be invalidated using this endpoint. All required information to invalidate a session is the `session_id` which is obtained through the [user data](https://github.com/Freequiz/Web/wiki/API-documentation#data) endpoint
 
 - Request method: DELETE
-- Authentication: required
+- Authentication: Required
 - Content: No content
 - Response:
     - 200: Session successfuly invalidated
@@ -120,4 +168,59 @@ This endpoint can be used to invalidate other sessions than the current one. Tho
 
 # Quizzes
 
-Work in progress
+## Report Quiz
+
+[https://www.freequiz.ch/api/quiz/:quiz_id/report](https://www.freequiz.ch/api/quiz/:quiz_id/report)
+
+- Request method: POST
+- Content: Required
+- Authentication: Required
+- Email confirmation: Required
+
+Content:
+```json
+{
+    "quiz_report": {
+        "description": "description",
+        "sexual": false,
+        "violence": false,
+        "hate": false,
+        "spam": false,
+        "child_abuse": false,
+        "mobbing": false
+    }
+}
+```
+Reponse: 201
+```json
+{
+    "success": true,
+    "message": "Quiz reported"
+}
+```
+Errors:\
+**User not verified (user.notverified): Code 401, User has not yet confirmed their Email address**
+```json
+{
+    "success": false,
+    "token": "user.notverified",
+    "message": "Could report because user has no confirmed email address"
+}
+```
+**Not found (quiz.notfound): Code 404, "Quiz doesn't exist"**
+```json
+{
+    "success": false,
+    "token": "quiz.notfound",
+    "message": "Quiz doesn't exist"
+}
+```
+**Fields invalid (fields.invalid): Code 401: "Record invalid"**
+```json
+{
+    "success": false,
+    "token": "record.invalid",
+    "message": "Record invalid",
+    "errors": {}
+}
+```
