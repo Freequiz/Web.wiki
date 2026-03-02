@@ -16,3 +16,4 @@ Here you can find the links to the different parts of the API documentation. Thi
     2. [Logout](https://github.com/Freequiz/Web/wiki/API-documentation#logout)
     3. [Destroy session](https://github.com/Freequiz/Web/wiki/API-documentation#destroy-session)
 7. [Quizzes](https://github.com/Freequiz/Web/wiki/API-documentation#quizzes)
+    1. [Report Quiz](https://github.com/Freequiz/Web/wiki/API-documentation#report-quiz)
